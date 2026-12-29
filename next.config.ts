@@ -7,12 +7,19 @@ const securityHeaders = [
   {key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()'},
 ];
 
+const DOCS_URL = 'https://reed-docs.vercel.app';
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   async redirects() {
     return [
-      {source: '/docs/:path*', destination: '/', permanent: true},
-      {source: '/developers/:path*', destination: '/', permanent: true},
+      {source: '/docs', destination: DOCS_URL, permanent: true},
+      {source: '/docs/:path*', destination: `${DOCS_URL}/:path*`, permanent: true},
+      {
+        source: '/developers/:path*',
+        destination: `${DOCS_URL}/developers/:path*`,
+        permanent: true,
+      },
     ];
   },
   async headers() {

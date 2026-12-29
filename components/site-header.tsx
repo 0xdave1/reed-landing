@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { Logo } from '@/components/logo';
 
+const DOCS_URL = 'https://reed-docs.vercel.app';
+
 const NAV_ITEMS = [
   {href: '#how-it-works', label: 'How it works'},
   {href: '#studio', label: 'Try the studio'},
@@ -43,6 +45,15 @@ export function SiteHeader() {
               {item.label}
             </a>
           ))}
+          <a
+            href={DOCS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm font-bold text-ink-soft transition-colors hover:text-forest"
+          >
+            Docs
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </nav>
 
         <a
@@ -83,6 +94,18 @@ export function SiteHeader() {
                 <ArrowUpRight size={17} className="text-ink-muted" aria-hidden="true" />
               </a>
             ))}
+
+            <a
+              href={DOCS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="flex min-h-12 items-center justify-between border-b border-ink/10 text-base font-extrabold tracking-[-0.015em] text-ink"
+            >
+              Docs
+              <ArrowUpRight size={17} className="text-ink-muted" aria-hidden="true" />
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
 
             <a
               href="#get-reed"

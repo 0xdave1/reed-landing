@@ -1,9 +1,12 @@
 import { Logo } from '@/components/logo';
 
-const FOOTER_LINKS = [
+const DOCS_URL = 'https://reed-docs.vercel.app';
+
+const FOOTER_LINKS: {href: string; label: string; external?: boolean}[] = [
   {href: '#how-it-works', label: 'How it works'},
   {href: '#studio', label: 'Try the studio'},
   {href: '#overlay', label: 'Android overlay'},
+  {href: DOCS_URL, label: 'Docs', external: true},
   {href: '#get-reed', label: 'Launch status'},
 ];
 
@@ -23,9 +26,11 @@ export function SiteFooter() {
             <a
               key={link.href}
               href={link.href}
+              {...(link.external ? {target: '_blank', rel: 'noopener noreferrer'} : {})}
               className="rounded-md text-sm font-bold text-paper/70 transition-colors hover:text-mint focus-visible:outline-mint"
             >
               {link.label}
+              {link.external ? <span className="sr-only"> (opens in a new tab)</span> : null}
             </a>
           ))}
         </nav>
