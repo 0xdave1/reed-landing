@@ -1,41 +1,31 @@
 {
-  "name": "reed-docs",
+  "name": "reed-landing",
   "version": "1.0.0",
   "private": true,
-  "description": "Official documentation for REED — the Android teleprompter. Your words. Your camera. Your flow.",
+  "description": "REED — the Android teleprompter that keeps your script beside the camera lens. Coming soon to Google Play.",
   "scripts": {
-    "dev": "node scripts/build-search-index.mjs && docusaurus start --host 0.0.0.0 --port 3000 --no-open",
-    "start": "node scripts/build-search-index.mjs && docusaurus start --host 0.0.0.0 --port 3000 --no-open",
-    "build": "node scripts/build-search-index.mjs && docusaurus build",
-    "serve": "docusaurus serve --host 0.0.0.0 --port 3000 --no-open",
-    "clear": "docusaurus clear",
-    "swizzle": "docusaurus swizzle",
-    "index": "node scripts/build-search-index.mjs",
+    "dev": "next dev --hostname 0.0.0.0 --port 3000",
+    "build": "next build",
+    "start": "next start --hostname 0.0.0.0 --port 3000",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@docusaurus/core": "^3.10.2",
-    "@docusaurus/plugin-content-docs": "^3.10.2",
-    "@docusaurus/preset-classic": "^3.10.2",
-    "@fontsource-variable/jetbrains-mono": "^6.0.1",
     "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
-    "@mdx-js/react": "^3.1.1",
-    "clsx": "^2.1.1",
+    "@fontsource/instrument-serif": "^6.0.0",
     "lucide-react": "^1.96.0",
-    "prism-react-renderer": "^2.4.1",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "^3.10.2",
-    "@docusaurus/tsconfig": "^3.10.2",
-    "@docusaurus/types": "^3.10.2",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
-    "gray-matter": "^4.0.3",
-    "typescript": "~5.7.3"
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.0"
   },
   "engines": {
-    "node": ">=20.0"
+    "node": ">=20.9.0"
   }
 }
