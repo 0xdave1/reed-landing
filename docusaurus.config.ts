@@ -85,10 +85,16 @@ const config: Config = {
   ],
 
   themeConfig: {
+    // Default social share card (1200 × 630) — rendered from the site's own
+    // tokens, fonts and authentic frames (see developers/media.mdx).
+    image: 'img/social-card.png',
     metadata: [
       {name: 'theme-color', content: '#f7f8f4', media: '(prefers-color-scheme: light)'},
       {name: 'theme-color', content: '#0e110e', media: '(prefers-color-scheme: dark)'},
       {name: 'apple-mobile-web-app-title', content: 'REED Docs'},
+      {property: 'og:image:width', content: '1200'},
+      {property: 'og:image:height', content: '630'},
+      {property: 'og:image:alt', content: 'REED Docs — Prepare. Position. Perform.'},
     ],
     colorMode: {
       defaultMode: 'light',

@@ -80,6 +80,12 @@ type Screen = {
 
 `SCREEN_ORDER` fixes the numbering shown in filmstrips (`01` … `11`) and the order of the tour. `getScreen(id)` throws on unknown ids, so a typo in MDX fails fast.
 
+## Social share card
+
+`static/img/social-card.png` — 1200 × 630 — is the default Open Graph / Twitter image, wired up through `themeConfig.image` in `docusaurus.config.ts`. It is composed from the site's own pieces, not drawn in an image editor: the Plus Jakarta Sans and JetBrains Mono files, the studio-dark gradient and token colours, and three authentic frames (`06-teleprompter-setup`, `07-reading-studio`, `09-camera-studio`).
+
+The artboard lives in `scripts/social-card.html` and reads the project's own fonts and crops. To refresh the PNG after a token or screen change, serve the project root, open `/scripts/social-card.html` at a 1200 × 630 viewport once fonts and images have loaded, and save the screenshot over `static/img/social-card.png`. Keep the headline in the left 580 px so the phone stack on the right never crowds it.
+
 ## Rules for media
 
 - **Authentic only.** A page about a screen uses that screen’s frame — not a redrawn mock.

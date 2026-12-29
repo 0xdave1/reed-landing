@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>REED Docs — social card</title>
+<style>
+  @font-face {
+    font-family: 'PJS';
+    src: url('../node_modules/@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+    font-weight: 200 800;
+    font-display: block;
+  }
+  @font-face {
+    font-family: 'JBM';
+    src: url('../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+    font-weight: 100 800;
+    font-display: block;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    font-family: 'PJS', sans-serif;
+    color: #f1f4ee;
+    background:
+      radial-gradient(680px 420px at 88% 8%, rgba(224, 162, 58, 0.16), transparent 70%),
+      radial-gradient(900px 600px at 8% 105%, rgba(18, 96, 63, 0.55), transparent 72%),
+      linear-gradient(160deg, #0b1712 0%, #07120d 55%, #063322 100%);
+    position: relative;
+  }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(226, 240, 232, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(226, 240, 232, 0.045) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(180deg, rgba(0,0,0,0.8), rgba(0,0,0,0.15));
+  }
+  .topline {
+    position: absolute; left: 0; right: 0; top: 0; height: 6px;
+    background: linear-gradient(90deg, #9fe3be 0%, #9fe3be 26%, #e0a23a 26%, #e0a23a 34%, transparent 34%);
+  }
+  .copy { position: absolute; left: 68px; top: 60px; width: 580px; }
+  .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 34px; }
+  .mark {
+    width: 46px; height: 46px; border-radius: 13px;
+    background: #063322;
+    border: 1px solid rgba(159, 227, 190, 0.35);
+    display: flex; flex-direction: column; justify-content: center; gap: 6px;
+    padding: 0 11px;
+    box-shadow: 0 10px 26px -10px rgba(0,0,0,0.7);
+  }
+  .mark i { display: block; height: 3px; border-radius: 2px; background: #d3f2e2; }
+  .mark i:nth-child(1) { width: 100%; }
+  .mark i:nth-child(2) { width: 78%; background: #e0a23a; }
+  .mark i:nth-child(3) { width: 54%; }
+  .brand__name { font-size: 20px; font-weight: 800; letter-spacing: 0.02em; }
+  .brand__meta {
+    font-family: 'JBM', monospace; font-size: 12px; letter-spacing: 0.14em;
+    color: #9aa69c; margin-left: 6px; text-transform: uppercase;
+  }
+  .eyebrow {
+    font-family: 'JBM', monospace; font-size: 14px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: #e7b25c; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #e7b25c; }
+  h1 {
+    font-size: 86px; line-height: 0.96; letter-spacing: -0.045em; font-weight: 800;
+    color: #f7f8f4;
+  }
+  h1 span { color: #9fe3be; }
+  .lead {
+    margin-top: 26px; font-size: 22px; line-height: 1.42; color: #b9c5bb;
+    max-width: 470px; font-weight: 500;
+  }
+  .lead strong { color: #f1f4ee; font-weight: 700; }
+  .chips {
+    position: absolute; left: 68px; bottom: 46px;
+    display: flex; align-items: center; gap: 12px;
+    font-family: 'JBM', monospace; font-size: 12.5px; letter-spacing: 0.1em;
+    text-transform: uppercase; color: #9aa69c;
+  }
+  .chip {
+    padding: 8px 13px; border-radius: 999px;
+    border: 1px solid rgba(226, 240, 232, 0.16);
+    background: rgba(226, 240, 232, 0.05);
+  }
+  .chip--live { border-color: rgba(159, 227, 190, 0.4); color: #c2f1d7; background: rgba(159, 227, 190, 0.08); }
+
+  .stage { position: absolute; inset: 0; pointer-events: none; }
+  .phone {
+    position: absolute; border-radius: 24px; overflow: hidden;
+    border: 1px solid rgba(226, 240, 232, 0.2);
+    box-shadow: 0 40px 70px -24px rgba(0, 0, 0, 0.8), 0 10px 24px -10px rgba(0, 0, 0, 0.5);
+    background: #141614;
+  }
+  .phone img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+  .phone--setup { left: 640px; top: 168px; width: 152px; height: 400px; opacity: 0.96; transform: rotate(-3deg); }
+  .phone--studio { left: 772px; top: 67px; width: 222px; height: 500px; transform: rotate(-1deg); z-index: 2; }
+  .phone--camera { left: 968px; top: 152px; width: 192px; height: 430px; transform: rotate(3deg); z-index: 3; }
+</style>
+</head>
+<body>
+  <div class="grid"></div>
+  <div class="topline"></div>
+
+  <div class="copy">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand__name">REED</span>
+      <span class="brand__meta">Docs · V2.4 reference</span>
+    </div>
+    <p class="eyebrow">Official documentation</p>
+    <h1>Prepare.<br>Position.<br><span>Perform.</span></h1>
+    <p class="lead">The Android teleprompter that keeps your script <strong>beside the camera lens</strong>.</p>
+  </div>
+
+  <div class="stage">
+    <div class="phone phone--setup"><img src="../static/img/screens/06-teleprompter-setup.png" alt=""></div>
+    <div class="phone phone--studio"><img src="../static/img/screens/07-reading-studio.png" alt=""></div>
+    <div class="phone phone--camera"><img src="../static/img/screens/09-camera-studio.png" alt=""></div>
+  </div>
+
+  <div class="chips">
+    <span class="chip chip--live">Your words. Your camera. Your flow.</span>
+    <span class="chip">11 frames documented</span>
+  </div>
+</body>
+</html>
