@@ -1,0 +1,12 @@
+{
+  "extends": "@docusaurus/tsconfig",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@site/*": ["./*"]
+    },
+    "jsx": "react-jsx",
+    "strict": true
+  },
+  "include": ["src", "docs", "developers", "docusaurus.config.ts", "sidebars.ts", "plugins"]
+}

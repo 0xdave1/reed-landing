@@ -1,0 +1,176 @@
+---
+title: Components
+description: API reference for the REED docs components — Screenshot, AnnotatedShot, ScreenStrip, ControlRows, StateChips, Swatches and search.
+---
+
+import Screenshot from '@site/src/components/Screenshot';
+import AnnotatedShot from '@site/src/components/AnnotatedShot';
+import ScreenStrip from '@site/src/components/ScreenStrip';
+import ControlRows from '@site/src/components/ControlRows';
+import StateChips from '@site/src/components/StateChips';
+
+<p className="eyebrow">Developers · Design system</p>
+
+<p className="lead">Six visual components and one search pair. They all read from <code>src/data/screens.ts</code> or plain props, and they all draw their colour from tokens.</p>
+
+```tsx
+import Screenshot from '@site/src/components/Screenshot';
+import AnnotatedShot from '@site/src/components/AnnotatedShot';
+import ScreenStrip from '@site/src/components/ScreenStrip';
+import ControlRows from '@site/src/components/ControlRows';
+import StateChips from '@site/src/components/StateChips';
+import Swatches from '@site/src/components/Swatches';
+```
+
+## Screenshot
+
+One authentic frame in a phone bezel, with its frame label and title underneath.
+
+```tsx
+<Screenshot id="10-recording-review" size="md" />
+```
+
+<div className="screen-pair">
+  <Screenshot id="10-recording-review" size="sm" />
+  <Screenshot id="04-scripts" size="sm" />
+</div>
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `id` | `ScreenId` | — | Key from the registry, e.g. `03-home`. Throws on unknown ids. |
+| `size` | `'sm' \| 'md' \| 'lg'` | `'md'` | Frame widths 132 / 200 / 264 px. |
+| `caption` | `boolean` | `true` | Frame label + title under the phone. |
+| `alt` | `string` | registry `alt` | Override only if the default alt is wrong for the context. |
+| `className` | `string` | — | Appended to the figure class. |
+
+## AnnotatedShot
+
+The centrepiece: an authentic frame with numbered markers over the real controls, and the numbered legend beside it (below it under 760px).
+
+```tsx
+<AnnotatedShot id="09-camera-studio" />
+```
+
+<AnnotatedShot id="09-camera-studio" size="md" />
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `id` | `ScreenId` | — | Frame from the registry. |
+| `callouts` | `Callout[]` | registry `callouts` | Pass to use a subset or different wording on a particular page. |
+| `size` | `'md' \| 'lg'` | `'lg'` | Device width 204 / 244 px. |
+| `className` | `string` | — | Appended to the figure class. |
+
+How it works: markers are absolutely positioned at `left: x%`, `top: y%` inside the device box, so they scale with the image. The markers are `aria-hidden`; the legend is an ordered list carrying the same numbers, so screen readers get the annotation once, in order.
+
+## ScreenStrip
+
+The filmstrip (or grid) of frames.
+
+```tsx
+import ScreenStrip from '@site/src/components/ScreenStrip';
+
+<ScreenStrip links={{'03-home': '/docs/getting-started/tour#screen-03-home'}} />
+```
+
+Try it: every frame rendered as a scrollable strip, linked to its documentation page:
+
+<div className="screen-pair">
+  <ScreenStrip
+    size="sm"
+    links={{
+      '01-splash': '/docs/getting-started/install',
+      '02-onboarding': '/docs/getting-started/install',
+      '03-home': '/docs/getting-started/tour#screen-03-home',
+      '04-scripts': '/docs/scripts/library',
+      '05-script-editor': '/docs/scripts/writing',
+      '06-teleprompter-setup': '/docs/studio/setup',
+      '07-reading-studio': '/docs/studio/reading-studio',
+      '08-android-overlay': '/docs/studio/android-overlay',
+      '09-camera-studio': '/docs/studio/camera-studio',
+      '10-recording-review': '/docs/studio/review',
+      '11-settings': '/docs/settings/reference',
+    }}
+  />
+</div>
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `ids` | `readonly string[]` | `SCREEN_ORDER` | Which frames, in which order. |
+| `links` | `Record<string, string>` | — | Per-frame destination. Values starting with `#` render as plain anchors. |
+| `variant` | `'strip' \| 'grid'` | `'strip'` | Grid for reference pages. |
+| `size` | `'sm' \| 'md'` | `'sm'` | Item width 142 / 176 px. |
+
+## ControlRows
+
+A control reference styled after the REED Settings screen: label on the left, value pill on the right, one sentence underneath.
+
+```tsx
+<ControlRows
+  eyebrow="Playback"
+  title="How a session starts"
+  rows={[
+    {label: 'Countdown', value: '3s', text: 'None, 3s, 5s or 10s before the script moves.'},
+    {label: 'Remember reading position', value: 'On', text: 'Resumes where the last session stopped.'},
+  ]}
+/>
+```
+
+<ControlRows
+  eyebrow="Playback"
+  title="How a session starts"
+  rows={[
+    {label: 'Countdown', value: '3s', text: 'None, 3s, 5s or 10s before the script moves.'},
+    {label: 'Remember reading position', value: 'On', text: 'Resumes where the last session stopped.'},
+  ]}
+/>
+
+| Prop | Type | Notes |
+| --- | --- | --- |
+| `rows` | `{label, value?, text}[]` | Required. `value` is optional. |
+| `eyebrow` | `string` | Small amber mono label. |
+| `title` | `string` | Bold row heading beside the eyebrow. |
+
+It renders a `dl`; each row is a `div` wrapper with `dt` and `dd` children.
+
+## StateChips
+
+The state legends printed on the studio frames.
+
+```tsx
+<StateChips tone="studio" states={['Recording', 'Ready', 'Permission denied']} active="Recording" />
+<StateChips tone="paper" states={['All 6', 'No notes', 'Empty']} active="All 6" />
+```
+
+<StateChips tone="studio" states={['Recording', 'Ready', 'Permission denied']} active="Recording" />
+<StateChips tone="paper" states={['All 6', 'No notes', 'Empty']} active="All 6" />
+
+| Prop | Type | Default | Notes |
+| --- | --- | --- | --- |
+| `states` | `string[]` | — | Labels in display order. |
+| `active` | `string` | — | The state to fill. |
+| `tone` | `'studio' \| 'paper'` | `'studio'` | Studio is the dark capsule with mint active chip; paper is light. |
+
+## Swatches
+
+A palette board used on the reference and design-system pages.
+
+```tsx
+<Swatches items={[{name: 'Bottle green', value: '#063322', token: '--brand', use: 'Primary buttons'}]} />
+```
+
+| Prop | Type | Notes |
+| --- | --- | --- |
+| `items` | `{name, value, token, use, ring?}[]` | `ring` adds an inset outline for very light colours. |
+
+## Search
+
+- **`SearchNavbarItem`** — the trigger button; opens the modal on click, `Ctrl/⌘ K` or `/` outside input fields. Registered as `custom-search` in `src/theme/NavbarItem/ComponentTypes.tsx`.
+- **`SearchModal`** — `role="dialog"`, `aria-modal="true"`; input is labelled; results are a `listbox` of `option` buttons with `aria-activedescendant` tracking the active hit; `↑`/`↓` move, `Enter` opens, `Esc` or a click on the scrim closes. It loads `/search-index.json` once and caches the promise at module level.
+- **Index entries** — `{title, section, url, text}`; section is the nearest `##`/`###` heading, and `url` carries its anchor.
+
+## Accessibility notes
+
+- Every screenshot’s alt text comes from the registry and describes what the frame shows; decorative images are not used.
+- Markers are hidden from assistive tech; the numbered legend is the accessible equivalent.
+- `ControlRows` uses `dl`/`dt`/`dd`, `StateChips` renders a labelled `ul`, and `ScreenStrip` items carry `role="listitem"` inside a list.
+- Search is fully keyboard driven with a visible focus ring from the global `:focus-visible` rule.

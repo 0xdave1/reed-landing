@@ -1,0 +1,88 @@
+---
+title: Reading Studio
+description: The REED Reading Studio — the dark reading surface, the amber reading line, its five states, the speed panel and transport controls.
+---
+
+import AnnotatedShot from '@site/src/components/AnnotatedShot';
+import StateChips from '@site/src/components/StateChips';
+import ControlRows from '@site/src/components/ControlRows';
+
+<p className="eyebrow">Studio · Perform</p>
+
+<p className="lead">Reading Studio is where the script is read. It swaps the app’s paper white for a dark surface, fills the screen with your script, and marks the paragraph you are on with a single amber bar.</p>
+
+<AnnotatedShot id="07-reading-studio" />
+
+## The reading line
+
+Your whole script stays visible at once — dimmed but legible — so you always know what is coming. The paragraph you are currently reading is the exception:
+
+- it is **brighter** than the rest of the script;
+- it carries an **amber bar** on its left edge — the same amber as the reading-text swatch in setup;
+- when you finish it, the bar moves to the next paragraph.
+
+This is why [paragraphs matter so much](/docs/scripts/writing#writing-for-a-teleprompter): a paragraph is the unit the studio highlights, and the unit your eye lands on.
+
+## States
+
+A session moves through five states. The legend at the top of the frame lists them in order:
+
+<StateChips
+  tone="studio"
+  states={['Ready', 'Countdown', 'Playing', 'Paused', 'Completed']}
+  active="Ready"
+/>
+
+| State | What is happening |
+| --- | --- |
+| **Ready** | The script is loaded — at the top, or where your last session stopped — and waiting for Play. The frame shows this state. |
+| **Countdown** | Play was tapped; the countdown (3 seconds by default) runs before the line starts to move. |
+| **Playing** | The reading line is moving at the chosen words per minute. Play becomes Pause. |
+| **Paused** | The line is frozen in place; resume and it continues from the same word. |
+| **Completed** | The end of the script has been reached. |
+
+## Controls
+
+<ControlRows
+  rows={[
+    {
+      label: 'Top bar',
+      value: '✕ · 145 wpm · ⤢',
+      text: 'Close leaves the studio; the middle shows the current pace (and time); fullscreen hides the chrome for a cleaner read.',
+    },
+    {
+      label: 'Progress hairline',
+      text: 'The mint line just under the top bar fills as you move through the script.',
+    },
+    {
+      label: 'Speed panel',
+      value: '145 wpm',
+      text: 'A slider for fine-tuning pace mid-session without going back to setup.',
+    },
+    {
+      label: 'Restart',
+      text: 'Sends the reading line back to the first word.',
+    },
+    {
+      label: 'Play / Pause',
+      value: 'Play',
+      text: 'The mint button in the centre of the transport bar. Starts the countdown, then the scroll; pauses and resumes in place once playing.',
+    },
+    {
+      label: 'State label',
+      value: 'READY',
+      text: 'The right-hand side of the transport bar echoes the session’s current state.',
+    },
+  ]}
+/>
+
+## Finding your pace
+
+145 wpm is the default for a reason: it is close to conversational speech, with enough room to breathe. If you find yourself racing to keep up, drop the speed a notch — a calm 130 reads better on camera than a rushed 170. If you are reading a script you know well, nudge it up.
+
+Pace is the one thing you can change without leaving the studio, from the **Speed panel** at the bottom of the screen.
+
+## Continue
+
+- **[Android overlay](/docs/studio/android-overlay)** — the same reading line, floating over any camera app.
+- **[Camera Studio](/docs/studio/camera-studio)** — read and record in one view.

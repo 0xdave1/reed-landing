@@ -1,0 +1,122 @@
+---
+title: Design reference
+description: The complete REED V1 Figma board — eleven frames, the palette, typography, components and state legends every screen is built from.
+---
+
+import ScreenStrip from '@site/src/components/ScreenStrip';
+import Swatches from '@site/src/components/Swatches';
+
+<p className="eyebrow">Reference · Design</p>
+
+<p className="lead">This is the source of truth for everything in this guide: the REED V1 reference board — eleven frames on one Figma canvas, ordered launch to settings. Every screenshot in these docs is a crop of this board.</p>
+
+<figure className="figma-board">
+  <img
+    src="/img/screens/figma-reference.png"
+    width={1365}
+    height={479}
+    alt="The REED Figma reference board: eleven phone frames on a dark canvas, titled Splash, Onboarding, Home Dashboard, Scripts Library, Script Editor, Teleprompter Setup, Reading Studio, Android Floating Window, Camera Studio, Recording Review and Settings."
+  />
+  <figcaption>REED V1 reference · Figma canvas · frames 1–11</figcaption>
+</figure>
+
+## The eleven frames
+
+Each thumbnail opens the page that documents it.
+
+<ScreenStrip
+  variant="grid"
+  size="md"
+  links={{
+    '01-splash': '/docs/getting-started/install',
+    '02-onboarding': '/docs/getting-started/install',
+    '03-home': '/docs/getting-started/tour#screen-03-home',
+    '04-scripts': '/docs/scripts/library',
+    '05-script-editor': '/docs/scripts/writing',
+    '06-teleprompter-setup': '/docs/studio/setup',
+    '07-reading-studio': '/docs/studio/reading-studio',
+    '08-android-overlay': '/docs/studio/android-overlay',
+    '09-camera-studio': '/docs/studio/camera-studio',
+    '10-recording-review': '/docs/studio/review',
+    '11-settings': '/docs/settings/reference',
+  }}
+/>
+
+| # | Frame | What it establishes |
+| --- | --- | --- |
+| 01 | Splash | The mark, the tagline **Prepare. Position. Perform.**, a loading line. |
+| 02 | Onboarding | Three steps (01 Prepare · 02 Position · 03 Perform), the promise *Your words. Your camera. Your flow.* |
+| 03 | Home Dashboard | “Ready when you are.” Primary and secondary actions, Recent scripts, the four-tab bar. |
+| 04 | Scripts Library | Search, filter chips, Recent / Saved library sections, script cards. |
+| 05 | Script Editor | Plain-text editing, live estimate (412 words · 2m read), whole-script toolbar. |
+| 06 | Teleprompter Setup | 6 Reading controls, 5 Playback & Display controls, 3 ways to start. |
+| 07 | Reading Studio | Dark reading surface, amber reading line, 5 states, speed panel, transport. |
+| 08 | Android Floating Window | Floating script over a camera app; Expanded · Minimized · Permission. |
+| 09 | Camera Studio | Recording view with script near the lens; Recording · Ready · Permission denied. |
+| 10 | Recording Review | Inline player, take details, Retake and Save to Photos. |
+| 11 | Settings | Reading preferences, Display, Playback, General. |
+
+## Palette
+
+Five colours carry the whole product: a warm paper white, a green-black ink, the bottle green of the mark and every primary action, an amber that exists only for the reading line, and the near-black studio surface.
+
+<Swatches
+  items={[
+    {name: 'Paper', value: '#F7F8F4', token: '--surface-page', use: 'App and docs canvas. The default background of every light screen.', ring: true},
+    {name: 'Ink', value: '#0E1611', token: '--text-1', use: 'Headings and body text on paper; the script text on studio surfaces.'},
+    {name: 'Bottle green', value: '#063322', token: '--brand', use: 'Primary buttons, the logo tile, the active tab, selected segments.'},
+    {name: 'Studio mint', value: '#9FE3BE', token: '--brand (dark)', use: 'Primary actions on dark surfaces — the Play button, the progress hairline, enabled toggles.'},
+    {name: 'Reading amber', value: '#E0A23A', token: '--accent-bright', use: 'The reading-line bar, the reading text swatch, the docs annotation markers.'},
+    {name: 'Studio', value: '#141614', token: '--surface-studio', use: 'Reading Studio, the floating overlay, Camera Studio chrome, the docs footer.'},
+  ]}
+/>
+
+**How the palette is used.** Paper and Ink carry the interface; bottle green is reserved for the one action that moves you forward on each screen; amber never appears as decoration — only where the eye has to follow the script; the studio surfaces are always dark, so the script glows without competing with the interface.
+
+## Typography
+
+The app names its own font in Settings: **Plus Jakarta Sans**. It is used at three roles:
+
+| Role | Weight | Example |
+| --- | --- | --- |
+| **Headlines** | 700–800, tight tracking | “Ready when you are.” · “Teleprompter setup” |
+| **Script text** | Medium (500) by default, adjustable in setup | The reading line in Reading Studio and Camera Studio |
+| **Interface & metadata** | 500–600, smaller sizes | Script cards (“430 words · 2m 05s · Today”), settings rows, buttons |
+
+This documentation site follows the same rule: **Plus Jakarta Sans** for everything you read, and **JetBrains Mono** for counts, timecodes, frame labels and annotation numbers.
+
+## Components
+
+- **Primary button** — bottle green fill, white label, 10px corner radius, full-width on phones (*Create new script*, *Start teleprompter*, *Save to Photos*).
+- **Secondary button** — white fill, hairline border, ink label (*Open Studio*, *Retake*, *iOS Camera*, *Android Overlay*).
+- **Card** — white, 14px radius, hairline border (*script cards*, *settings groups*).
+- **Chip** — pill; the selected state is filled mint on dark surfaces (*Expanded*) or bottle green on paper (*3s*), and the filter chips in Scripts use a soft mint fill.
+- **Segmented control** — used for Alignment, Countdown and Font size steppers; the selected segment is bottle green.
+- **Toggle** — bottle green when on, soft grey when off; used for Remember reading position, Text mirroring, Haptic feedback and Auto-start.
+- **Slider** — thin track with the pace value in large green numerals (*145 wpm*).
+- **Tab bar** — four destinations: **Home · Scripts · Studio · Settings**; the active tab is filled green.
+- **State legend** — small chips listing the states a studio surface can be in; these are the design file’s own annotations and are reproduced throughout this guide.
+
+## State legends
+
+The studio frames label their own states. These are the exact sets:
+
+| Surface | States (left to right) | Shown in the frame |
+| --- | --- | --- |
+| Reading Studio | Ready · Countdown · Playing · Paused · Completed | Ready |
+| Android overlay | Expanded · Minimized · Permission | Expanded |
+| Camera Studio | Recording · Ready · Permission denied | Recording |
+
+## Voice
+
+The interface writes in short, calm, second-person sentences — never louder than it needs to be.
+
+- *Your words. Your camera. Your flow.*
+- *Ready when you are.*
+- *Good morning, Maya.* — the home greeting is personal and quiet.
+- Buttons are verbs or destinations: **Create new script**, **Start teleprompter**, **Review take**, **Save to Photos**.
+
+## Related
+
+- **[A tour of REED](/docs/getting-started/tour)** — the same frames annotated control by control.
+- **[Developer guide → Design system](/developers/design-system)** — how the tokens and screenshot system are implemented in this site.

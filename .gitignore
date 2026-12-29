@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Docusaurus
+.docusaurus/
+build/
+.cache-loader/
+
+# Generated search index (rebuilt by `pnpm dev` / `pnpm build`)
+static/search-index.json
+
+# Misc
+.DS_Store
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.next/
+.env*.local

@@ -1,0 +1,267 @@
+/* ==========================================================================
+   REED — Design tokens
+   --------------------------------------------------------------------------
+   Colour, type, space, shape and motion, derived from the REED V1 Figma
+   reference (11 frames: Splash → Settings).
+
+   Palette (4 colours + neutrals):
+     Paper   #F7F8F4  the app's warm off-white canvas
+     Ink     #0E1611  near-black green text
+     Green   #063322/#022416  the bottle-green of primary buttons and the mark
+     Amber   #E0A23A  the reading-line highlight in the studio
+     Studio  #141614  the dark reading/recording surface
+
+   Raw palette → semantic roles → components. Components read the semantic
+   layer only. Light values live on :root, dark overrides on [data-theme='dark'].
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ----------------------------------------------------------------------
+     Raw palette
+     ---------------------------------------------------------------------- */
+  --reed-ink-950: #070c09;
+  --reed-ink-900: #0e1611;
+  --reed-ink-800: #16211a;
+  --reed-ink-700: #1e2c24;
+  --reed-sage-700: #34463c;
+  --reed-sage-600: #47594e;
+  --reed-sage-500: #5a6d62;
+  --reed-sage-400: #7e9086;
+  --reed-sage-300: #a8b7ae;
+  --reed-paper-50: #fcfdfa;
+  --reed-paper-100: #f7f8f4;
+  --reed-paper-200: #eef1ea;
+  --reed-paper-300: #e2e7de;
+  --reed-green-900: #022416;
+  --reed-green-800: #032b1c;
+  --reed-green-700: #063322;
+  --reed-green-600: #0b4630;
+  --reed-green-500: #12603f;
+  --reed-green-400: #1f8055;
+  --reed-green-300: #63c594;
+  --reed-green-200: #9fe3be;
+  --reed-green-100: #d3f2e2;
+  --reed-amber-700: #8a5a12;
+  --reed-amber-600: #a96a12;
+  --reed-amber-500: #c98a2b;
+  --reed-amber-400: #e0a23a;
+  --reed-amber-300: #f0be6e;
+  --reed-studio-950: #0d100d;
+  --reed-studio-900: #141614;
+  --reed-studio-800: #1b1e1b;
+  --reed-studio-700: #242824;
+
+  /* ----------------------------------------------------------------------
+     Semantic — surfaces
+     ---------------------------------------------------------------------- */
+  --surface-page: var(--reed-paper-100);
+  --surface-1: #ffffff;
+  --surface-2: var(--reed-paper-200);
+  --surface-inset: #f0f2ec;
+  --surface-inverse: var(--reed-studio-900);
+  --surface-studio: var(--reed-studio-900);
+  --surface-studio-raised: var(--reed-studio-800);
+  --surface-scrim: rgba(7, 12, 9, 0.55);
+
+  /* ----------------------------------------------------------------------
+     Semantic — text
+     ---------------------------------------------------------------------- */
+  --text-1: var(--reed-ink-900);
+  --text-2: #3f4f46;
+  --text-3: #63756a;
+  --text-inverse: var(--reed-paper-50);
+  --text-on-brand: #ffffff;
+  --text-studio: #f1f4ee;
+  --text-studio-dim: #a4b0a6;
+
+  /* ----------------------------------------------------------------------
+     Semantic — lines
+     ---------------------------------------------------------------------- */
+  --border-subtle: rgba(14, 22, 17, 0.07);
+  --border: rgba(14, 22, 17, 0.12);
+  --border-strong: rgba(14, 22, 17, 0.24);
+
+  /* ----------------------------------------------------------------------
+     Semantic — brand & accent
+     ---------------------------------------------------------------------- */
+  --brand: var(--reed-green-700);
+  --brand-hover: var(--reed-green-600);
+  --brand-bright: var(--reed-green-500);
+  --brand-soft: rgba(6, 51, 34, 0.07);
+  --brand-soft-strong: rgba(6, 51, 34, 0.13);
+  --brand-contrast: #ffffff;
+  --accent: var(--reed-amber-600);
+  --accent-bright: var(--reed-amber-400);
+  --accent-soft: rgba(201, 138, 43, 0.14);
+
+  /* ----------------------------------------------------------------------
+     Semantic — glass (used sparingly: nav, hero panel, lightbox chrome)
+     ---------------------------------------------------------------------- */
+  --glass-bg: rgba(247, 248, 244, 0.78);
+  --glass-bg-strong: rgba(247, 248, 244, 0.92);
+  --glass-border: rgba(255, 255, 255, 0.7);
+  --glass-edge: rgba(14, 22, 17, 0.08);
+  --glass-blur: 20px;
+
+  /* ----------------------------------------------------------------------
+     Elevation (green-tinted ink)
+     ---------------------------------------------------------------------- */
+  --shadow-xs: 0 1px 2px rgba(7, 12, 9, 0.05);
+  --shadow-sm: 0 2px 8px -2px rgba(7, 12, 9, 0.08), 0 1px 2px rgba(7, 12, 9, 0.04);
+  --shadow-md: 0 14px 34px -14px rgba(7, 12, 9, 0.22), 0 2px 6px rgba(7, 12, 9, 0.05);
+  --shadow-lg: 0 36px 72px -28px rgba(7, 12, 9, 0.32), 0 10px 24px -10px rgba(7, 12, 9, 0.12);
+  --shadow-phone: 0 28px 56px -24px rgba(7, 12, 9, 0.42), 0 6px 16px -8px rgba(7, 12, 9, 0.18);
+  --shadow-brand: 0 12px 32px -14px rgba(6, 51, 34, 0.55);
+
+  /* ----------------------------------------------------------------------
+     Typography — Plus Jakarta Sans (the app's font, per Settings → Font family)
+     ---------------------------------------------------------------------- */
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.25rem;
+  --text-4xl: clamp(2.5rem, 5vw, 3.75rem);
+
+  --leading-tight: 1.1;
+  --leading-snug: 1.32;
+  --leading-body: 1.62;
+
+  --tracking-tight: -0.02em;
+  --tracking-display: -0.04em;
+  --tracking-label: 0.09em;
+
+  /* ----------------------------------------------------------------------
+     Space (4px base)
+     ---------------------------------------------------------------------- */
+  --space-0-5: 0.125rem;
+  --space-1: 0.25rem;
+  --space-1-5: 0.375rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* ----------------------------------------------------------------------
+     Shape — the app uses soft 10px buttons and 14px cards
+     ---------------------------------------------------------------------- */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-phone: 26px;
+  --radius-pill: 999px;
+
+  /* ----------------------------------------------------------------------
+     Motion
+     ---------------------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 140ms;
+  --dur-base: 240ms;
+  --dur-slow: 600ms;
+
+  /* ----------------------------------------------------------------------
+     Layout
+     ---------------------------------------------------------------------- */
+  --nav-height: 64px;
+  --page-max: 1200px;
+  --page-gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --article-max: 760px;
+  --doc-rail-width: 248px;
+  --doc-sidebar-width: 286px;
+  --toc-max-height: calc(100vh - var(--nav-height) - 2rem);
+
+  /* ----------------------------------------------------------------------
+     Code & syntax (consumed by the Prism theme + code blocks)
+     ---------------------------------------------------------------------- */
+  --code-bg: #eef1ea;
+  --code-bg-inset: #e7ebe3;
+  --code-border: rgba(14, 22, 17, 0.09);
+  --code-fg: #15211a;
+  --code-comment: #63756a;
+  --code-punct: #55655c;
+  --code-keyword: #0a5a3a;
+  --code-string: #92500b;
+  --code-number: #7a4508;
+  --code-fn: #17322a;
+}
+
+/* ==========================================================================
+   Dark theme — the studio surface (#141614) becomes the page
+   ========================================================================== */
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --surface-page: #0e110e;
+  --surface-1: #151915;
+  --surface-2: #1c211c;
+  --surface-inset: #101410;
+  --surface-inverse: var(--reed-paper-50);
+  --surface-studio: #0b0e0b;
+  --surface-studio-raised: #181c18;
+  --surface-scrim: rgba(4, 7, 6, 0.66);
+
+  --text-1: #eef2eb;
+  --text-2: #a9b4ab;
+  --text-3: #7d897f;
+  --text-inverse: var(--reed-ink-900);
+  --text-on-brand: #06231a;
+  --text-studio: #f1f4ee;
+  --text-studio-dim: #9aa69c;
+
+  --border-subtle: rgba(226, 240, 232, 0.07);
+  --border: rgba(226, 240, 232, 0.12);
+  --border-strong: rgba(226, 240, 232, 0.24);
+
+  --brand: #9fe3be;
+  --brand-hover: #c2f1d7;
+  --brand-bright: #c2f1d7;
+  --brand-soft: rgba(159, 227, 190, 0.1);
+  --brand-soft-strong: rgba(159, 227, 190, 0.18);
+  --brand-contrast: #06231a;
+  --accent: #e7b25c;
+  --accent-bright: #e7b25c;
+  --accent-soft: rgba(231, 178, 92, 0.13);
+
+  --glass-bg: rgba(14, 17, 14, 0.72);
+  --glass-bg-strong: rgba(14, 17, 14, 0.9);
+  --glass-border: rgba(226, 240, 232, 0.1);
+  --glass-edge: rgba(0, 0, 0, 0.5);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 10px -2px rgba(0, 0, 0, 0.5), 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 16px 40px -16px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 40px 80px -32px rgba(0, 0, 0, 0.75), 0 12px 28px -12px rgba(0, 0, 0, 0.5);
+  --shadow-phone: 0 30px 60px -24px rgba(0, 0, 0, 0.75), 0 6px 18px -8px rgba(0, 0, 0, 0.5);
+  --shadow-brand: 0 12px 34px -14px rgba(159, 227, 190, 0.32);
+
+  --code-bg: #101511;
+  --code-bg-inset: #0c100c;
+  --code-border: rgba(226, 240, 232, 0.08);
+  --code-fg: #dce8df;
+  --code-comment: #788a7e;
+  --code-punct: #91a297;
+  --code-keyword: #8fe2b6;
+  --code-string: #eab068;
+  --code-number: #f3c27f;
+  --code-fn: #f2f7f3;
+}

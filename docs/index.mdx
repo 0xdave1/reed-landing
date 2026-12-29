@@ -1,0 +1,73 @@
+---
+title: Welcome to REED
+description: REED is the Android teleprompter that keeps your script beside the camera lens. Learn the flow, the studio, and every control.
+---
+
+import ScreenStrip from '@site/src/components/ScreenStrip';
+import Screenshot from '@site/src/components/Screenshot';
+
+<p className="eyebrow">REED Docs · Start here</p>
+
+<p className="lead">REED is an Android teleprompter built around one idea: your script belongs <strong>beside the camera lens</strong>. Write in REED, position the words where your eyes already want to go, and perform.</p>
+
+The app is organised around three moves — **Prepare**, **Position**, **Perform** — and so is this guide. Everything below is written against the real REED V1 Figma reference: eleven frames, from the splash screen to Settings.
+
+<div className="screen-pair">
+  <Screenshot id="03-home" size="sm" />
+  <Screenshot id="06-teleprompter-setup" size="sm" />
+  <Screenshot id="07-reading-studio" size="sm" />
+  <Screenshot id="09-camera-studio" size="sm" />
+</div>
+
+## What REED does
+
+| Surface | What it is for |
+| --- | --- |
+| **Home** | “Ready when you are.” Start a new script, jump into the studio, or reopen a recent one. |
+| **Scripts library** | Every script you own — searchable, filterable, grouped into Recent and Saved library. |
+| **Script editor** | Plain-text writing with a live word count and read-time estimate, autosaved as you type. |
+| **Teleprompter setup** | The six reading controls and five playback controls that decide how the script will look and move. |
+| **Reading Studio** | The dark reading surface: your whole script, one amber reading line, speed at your thumb. |
+| **Android overlay** | A floating teleprompter window over any camera app — draggable, pausable, with adjustable opacity. |
+| **Camera Studio** | Record and read at once: the script sits near the lens while the take rolls. |
+| **Review take** | Watch the take, then Retake or Save to Photos. |
+| **Settings** | Defaults for reading, display, playback and the app itself. |
+
+## The guide, in the order you will use it
+
+1. **[Install & first launch](/docs/getting-started/install)** — get REED on your phone and grant what it needs.
+2. **[A tour of REED](/docs/getting-started/tour)** — every one of the eleven frames, annotated.
+3. **[Your first take](/docs/getting-started/first-take)** — the five-minute path from blank script to saved recording.
+4. **Scripts** — [writing](/docs/scripts/writing), [the library](/docs/scripts/library) and [the sample script](/docs/scripts/sample-script) that appears in every Figma frame.
+5. **Studio** — [setup](/docs/studio/setup), [Reading Studio](/docs/studio/reading-studio), [Android overlay](/docs/studio/android-overlay), [Camera Studio](/docs/studio/camera-studio) and [Review take](/docs/studio/review).
+6. **Settings** — the [full reference](/docs/settings/reference) for every default.
+7. **Reference** — the [design reference](/docs/reference/design-reference), [FAQ](/docs/reference/faq) and [glossary](/docs/reference/glossary).
+
+## How this guide is built
+
+Each feature page opens with an **authentic frame** from the design file. Numbered markers sit directly on the controls they describe — the same control names the app uses, read off the frames themselves.
+
+- The **reference** pages carry the full eleven-frame board, the palette and the state legends.
+- The **developer guide** at [/developers](/developers) explains how the site itself is built, including the annotated screenshot system.
+
+:::tip
+If you only read one page before your first take, make it **[Your first take](/docs/getting-started/first-take)**. If you want to see the whole product first, take the **[tour](/docs/getting-started/tour)**.
+:::
+
+## The frames at a glance
+
+<ScreenStrip
+  links={{
+    '01-splash': '/docs/getting-started/install',
+    '02-onboarding': '/docs/getting-started/install',
+    '03-home': '/docs/getting-started/tour#screen-03-home',
+    '04-scripts': '/docs/scripts/library',
+    '05-script-editor': '/docs/scripts/writing',
+    '06-teleprompter-setup': '/docs/studio/setup',
+    '07-reading-studio': '/docs/studio/reading-studio',
+    '08-android-overlay': '/docs/studio/android-overlay',
+    '09-camera-studio': '/docs/studio/camera-studio',
+    '10-recording-review': '/docs/studio/review',
+    '11-settings': '/docs/settings/reference',
+  }}
+/>

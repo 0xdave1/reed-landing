@@ -1,0 +1,66 @@
+---
+title: Review take
+description: The REED Review take screen — play the recording, read the take details, then choose Retake or Save to Photos.
+---
+
+import AnnotatedShot from '@site/src/components/AnnotatedShot';
+import ControlRows from '@site/src/components/ControlRows';
+
+<p className="eyebrow">Studio · Perform</p>
+
+<p className="lead">A take is not finished until you have seen it. Review take plays the recording back inside REED and puts the only two decisions that matter side by side: keep it, or take it again.</p>
+
+<AnnotatedShot id="10-recording-review" />
+
+## The screen
+
+<ControlRows
+  rows={[
+    {
+      label: 'Header',
+      value: '← Studio · Review take · 00:24',
+      text: 'Back returns to Camera Studio; the title names the screen; the duration on the right is the take’s running time.',
+    },
+    {
+      label: 'Video player',
+      value: '▶',
+      text: 'The recording fills a rounded card. Tap the centre button to play it inline; the scrubber along the bottom shows position and total length (00:20 of 00:24 in the frame).',
+    },
+    {
+      label: 'Take title',
+      value: 'Q4 Product Keynote · Take 1',
+      text: 'The script name with the take number, so successive attempts stay distinguishable.',
+    },
+    {
+      label: 'Take metadata',
+      value: '1m 10s · 1080p',
+      text: 'The recorded length and quality of the take.',
+    },
+    {
+      label: 'Retake',
+      text: 'Discards the decision and returns to Camera Studio for another pass at the same script and settings.',
+    },
+    {
+      label: 'Save to Photos',
+      value: 'Save to Photos',
+      text: 'The filled green action: writes the take to your photo gallery. Android may ask for photo access the first time.',
+    },
+  ]}
+/>
+
+## A quick review routine
+
+1. **Watch the first ten seconds.** Did the opening land? Did your eyes go to the lens rather than down the screen?
+2. **Scrub to the middle.** Check that the pace stayed comfortable — if you were racing, drop the reading speed a notch before your next take.
+3. **Watch the ending.** A clean final sentence is what people remember.
+4. If any of those miss, tap **Retake**. If the take is good, tap **Save to Photos** and you are done.
+
+:::tip
+Nothing is written to your gallery until you tap **Save to Photos**. Tapping **Retake** or leaving Review keeps the recording only inside REED.
+:::
+
+## Continue
+
+- **[Camera Studio](/docs/studio/camera-studio)** — back to the recording view.
+- **[Teleprompter setup](/docs/studio/setup)** — adjust pace or position before the next take.
+- **[Your first take](/docs/getting-started/first-take)** — the whole flow on one page.

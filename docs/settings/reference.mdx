@@ -1,0 +1,150 @@
+---
+title: Settings reference
+description: Every row on the REED Settings screen — reading preferences, display, playback and general options — and what each default means.
+---
+
+import AnnotatedShot from '@site/src/components/AnnotatedShot';
+import ControlRows from '@site/src/components/ControlRows';
+
+<p className="eyebrow">Settings · Reference</p>
+
+<p className="lead">Settings stores the defaults every new session starts from. The [Teleprompter setup](/docs/studio/setup) screen fine-tunes those values for one script; Settings decides what they are before you touch anything.</p>
+
+<AnnotatedShot id="11-settings" />
+
+The screen is one scannable list, grouped into four cards. Every row follows the same pattern: the setting on the left, its current value or switch on the right.
+
+## Reading preferences
+
+<ControlRows
+  eyebrow="Reading preferences"
+  rows={[
+    {
+      label: 'Default WPM',
+      value: '145 WPM',
+      text: 'The reading speed every session starts at. Matches the 145 wpm shown on Teleprompter setup and in the studio.',
+    },
+    {
+      label: 'Default font size',
+      value: '32px',
+      text: 'The script text size used unless changed in setup.',
+    },
+    {
+      label: 'Font family',
+      value: 'Plus Jakarta Sans',
+      text: 'The typeface of the script text — the same family the rest of the interface uses.',
+    },
+    {
+      label: 'Font weight',
+      value: 'Medium (500)',
+      text: 'The default stroke weight of the script text.',
+    },
+    {
+      label: 'Text alignment',
+      value: 'Left',
+      text: 'Left, centred or right. Left is the default.',
+    },
+    {
+      label: 'Line spacing',
+      value: '1.5',
+      text: 'Default vertical rhythm, shown as Balanced (1.5x) on the setup screen.',
+    },
+  ]}
+/>
+
+## Display
+
+<ControlRows
+  eyebrow="Display"
+  rows={[
+    {
+      label: 'Text color',
+      value: 'Pure white',
+      text: 'The default script colour. The setup screen offers three swatches: pure white, soft mint and reading amber.',
+    },
+    {
+      label: 'Background transparency',
+      value: '70%',
+      text: 'How transparent the script background is — in the overlay and on camera surfaces, where the text sits over live video.',
+    },
+    {
+      label: 'Mirroring',
+      value: 'Off',
+      text: 'Horizontal flip for mirror-based rigs; the same control appears in setup as Text mirroring.',
+    },
+    {
+      label: 'Default window size',
+      value: 'Compact',
+      text: 'The starting size of the floating Android overlay window.',
+    },
+  ]}
+/>
+
+## Playback
+
+<ControlRows
+  eyebrow="Playback"
+  rows={[
+    {
+      label: 'Countdown',
+      value: '3 seconds',
+      text: 'The pause between tapping Play and the script starting to move. Setup offers None, 3s, 5s and 10s.',
+    },
+    {
+      label: 'Remember reading position',
+      value: 'On',
+      text: 'When on, the next session resumes from the paragraph you stopped on rather than the top of the script.',
+    },
+    {
+      label: 'Auto-start after countdown',
+      value: 'On',
+      text: 'When on, the reading line begins moving as soon as the countdown ends — you do not need a second tap to start.',
+    },
+  ]}
+/>
+
+## General
+
+<ControlRows
+  eyebrow="General"
+  rows={[
+    {
+      label: 'Appearance',
+      value: 'Light (Dark Studio)',
+      text: 'The app interface stays light and paper-white, while the studio surfaces — Reading Studio, overlay, Camera Studio — stay dark. It is one deliberate split.',
+    },
+    {
+      label: 'Haptic feedback',
+      value: 'On',
+      text: 'A short vibration accompanies key touches such as starting and stopping a take.',
+    },
+    {
+      label: 'About REED',
+      value: 'Version',
+      text: 'Shows the installed version of the app.',
+    },
+    {
+      label: 'Privacy policy',
+      value: '›',
+      text: 'Opens REED’s privacy policy.',
+    },
+    {
+      label: 'Help & support',
+      value: '›',
+      text: 'Opens help and support.',
+    },
+  ]}
+/>
+
+## How settings relate to setup
+
+| | Settings | Teleprompter setup |
+| --- | --- | --- |
+| Scope | App-wide defaults | The script you are about to read |
+| Example | Default WPM 145 | Reading speed slider, currently 145 wpm |
+| Applies to | Every new session | The session you start from this screen |
+
+## Continue
+
+- **[Teleprompter setup](/docs/studio/setup)** — where these defaults are applied per script.
+- **[Android overlay](/docs/studio/android-overlay)** — how transparency and window size change the floating window.

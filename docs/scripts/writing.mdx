@@ -1,0 +1,67 @@
+---
+title: Preparing a script
+description: The REED script editor — writing and pasting text, whole-script actions, autosave, the live reading estimate, and how to write words that read well aloud.
+---
+
+import AnnotatedShot from '@site/src/components/AnnotatedShot';
+import ControlRows from '@site/src/components/ControlRows';
+
+<p className="eyebrow">Scripts · Prepare</p>
+
+<p className="lead">The editor exists to make one thing easy: a script that is ready to be read aloud. It is plain text, counted live, autosaved as you write — and it tells you how long the script will take to read before you ever open the studio.</p>
+
+<AnnotatedShot id="05-script-editor" />
+
+## Writing and pasting
+
+Type directly into the script body, or bring your words in from somewhere else.
+
+<ControlRows
+  eyebrow="Bottom toolbar"
+  title="Whole-script actions"
+  rows={[
+    {
+      label: 'Paste new',
+      value: 'Replaces the script',
+      text: 'Swaps the entire script body for whatever is currently on your clipboard. Use it when you have rewritten the script elsewhere and want to bring it across in one go.',
+    },
+    {
+      label: 'Clear formatting',
+      text: 'Strips styling that came along with pasted text so the script is clean, uniform plain text before the studio renders it.',
+    },
+    {
+      label: 'Discard',
+      text: 'Leaves the editor without keeping the changes you made in this sitting.',
+    },
+  ]}
+/>
+
+## Autosave and finishing
+
+- **Saved** — the status next to **Done** confirms your edits are written. There is no save button to remember; the editor persists as you type.
+- **Done** — closes the editor and returns to the Scripts library.
+- **412 words · 2m read** — the live estimate under the title. It recalculates with every edit, so you always know how long the current draft runs.
+- **Prepare Studio →** — carries this exact script into [Teleprompter setup](/docs/studio/setup).
+
+## Writing for a teleprompter
+
+REED highlights your script **one paragraph at a time** — the amber reading bar in every studio frame sits beside a single paragraph. That one fact should shape how you write:
+
+1. **One beat per paragraph.** Each paragraph is a landing place for the eye and a unit of the reading line. A paragraph that wraps to half the screen is harder to hold than two shorter ones.
+2. **Short sentences read at pace.** The scrolling engine moves at a steady cadence (145 wpm by default). Full stops give you somewhere to breathe.
+3. **Punctuation is your stage direction.** Commas slow the scroll; full stops let it settle; paragraphs give you a reset.
+4. **Write the way you speak.** “Good morning everyone” is easier to read at speed than “I would like to extend a warm greeting to all attendees.”
+5. **Signpost.** The reference script says “First… Second… Finally…” — listeners (and readers) always know where they are.
+
+> First, we rebuilt our scrolling engine from the ground up so every word glides at a steady, predictable cadence.
+
+That sentence — straight from the sample script — is a good model: one idea, one breath, one short clause per comma.
+
+## A note on the numbers
+
+The word counts and read times you see in the Figma frames (412 words in the editor, 430 in the library cards) describe the same demo script at different moments. Treat them as what they are in the app: live values that change with every edit.
+
+## Continue
+
+- **[The scripts library](/docs/scripts/library)** — search, filter and organise everything you write.
+- **[The sample script](/docs/scripts/sample-script)** — the full *Q4 Product Keynote* text that appears across the frames.

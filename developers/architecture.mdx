@@ -1,0 +1,113 @@
+---
+title: Site architecture
+description: How the REED docs site is assembled — two docs instances, the token pipeline, fonts, the custom navbar search item and the search index.
+---
+
+<p className="eyebrow">Developers · Build</p>
+
+<p className="lead">Five moving parts: two docs instances, a token stylesheet cascade, self-hosted fonts, a registry of screens that every visual component reads from, and a static search index.</p>
+
+## Repository layout
+
+```text
+.
+├── docs/                     # User guide (route /docs) — 15 pages
+│   ├── index.mdx
+│   ├── getting-started/
+│   ├── scripts/
+│   ├── studio/
+│   ├── settings/
+│   └── reference/
+├── developers/               # This guide (route /developers)
+├── sidebars.ts               # Guide navigation
+├── sidebars.developers.ts    # Developer navigation
+├── docusaurus.config.ts
+├── scripts/
+│   └── build-search-index.mjs
+├── src/
+│   ├── clientModules/fonts.ts      # Fontsource imports
+│   ├── components/                 # Screenshot, AnnotatedShot, ScreenStrip, …
+│   ├── css/                        # tokens → custom → components
+│   ├── data/screens.ts             # The screen registry
+│   ├── pages/index.tsx             # Landing page (/)
+│   └── theme/NavbarItem/ComponentTypes.tsx
+└── static/
+    ├── img/screens/                # Eleven frames + figma-reference.png
+    ├── img/logo-mark.svg, favicon.svg
+    └── search-index.json           # Generated — do not edit
+```
+
+## Two docs instances
+
+`docusaurus.config.ts` uses the classic preset for the user guide (`routeBasePath: '/docs'`, sidebar `sidebars.ts`) and adds a second `@docusaurus/plugin-content-docs` instance with `id: 'developers'`, `path: 'developers'`, `routeBasePath: 'developers'` and `sidebars.developers.ts`. The two never see each other's sidebar, but they share the components, tokens and search index.
+
+Pagination, TOC and breadcrumbs come from the Docusaurus defaults for both instances, restyled in `custom.css`.
+
+## The CSS cascade
+
+`docusaurus.config.ts` loads `['./src/css/tokens.css', './src/css/custom.css']`, and `custom.css` imports `components.css`.
+
+1. **`tokens.css`** — raw palette → semantic roles (`--surface-*`, `--text-*`, `--brand-*`, `--accent-*`, shape, motion). Light on `:root`, dark on `[data-theme='dark']`. Components only read the semantic layer.
+2. **`custom.css`** — maps the tokens onto Infima's `--ifm-*` variables, then styles the navbar, sidebar, article typography, tables, code blocks, admonitions, pagination, TOC and footer.
+3. **`components.css`** — everything the docs pages use directly: `.shot`, `.annotated`, `.strip`, `.controls`, `.states`, `.swatches`, search, and the landing page.
+
+## Fonts
+
+`src/clientModules/fonts.ts` is listed in `clientModules` and imports Fontsource packages once:
+
+```ts
+import '@fontsource-variable/plus-jakarta-sans';
+import '@fontsource-variable/jetbrains-mono';
+import '@fontsource-variable/plus-jakarta-sans/wght-italic.css';
+```
+
+The CSS families are exposed through `--font-sans` and `--font-mono` in `tokens.css`.
+
+## The screen registry
+
+`src/data/screens.ts` exports `SCREENS` (keyed by id like `03-home`), `SCREEN_ORDER`, and the `Callout`/`Screen` types. Each screen carries:
+
+- `frame`, `title`, `file`, `width`/`height` (proportions), `alt`, `summary`;
+- `callouts`: `{x, y, title, text}` positioned in percent of the image box.
+
+Four components read the registry: `Screenshot`, `AnnotatedShot`, `ScreenStrip`, and the landing page. Adding a screen is a one-file change.
+
+## Custom navbar item: search
+
+`src/components/Search/SearchNavbarItem.tsx` is registered as the `custom-search` item type in `src/theme/NavbarItem/ComponentTypes.tsx`:
+
+```tsx
+import ComponentTypes from '@theme/NavbarItem/ComponentTypes';
+import SearchNavbarItem from '@site/src/components/Search/SearchNavbarItem';
+
+export default {
+  ...ComponentTypes,
+  'custom-search': SearchNavbarItem,
+};
+```
+
+`docusaurus.config.ts` then uses `{type: 'custom-search', position: 'right'}`. The trigger opens `SearchModal` on click, on `Ctrl/⌘ K`, or on `/` when you are not typing in a field.
+
+## Search index
+
+`scripts/build-search-index.mjs` walks `docs/` and `developers/`, strips frontmatter with `gray-matter`, splits each page at `##`/`###` headings, cleans MDX/JSX out of the text and writes sections to `static/search-index.json`:
+
+```ts
+{title, section, url, text}
+```
+
+`SearchModal` loads that file on first open, matches every query token against title, section and text, and scores title matches highest. Results appear as you type; `↑`/`↓` move, `Enter` opens, `Esc` closes.
+
+The index is rebuilt on every `pnpm dev` and `pnpm build`. `static/search-index.json` is generated and git-ignored.
+
+## Landing page and routing
+
+- `/` → `src/pages/index.tsx` (hero, filmstrip, stages, paths, closing band).
+- `/docs/` → `docs/index.mdx` (Welcome to REED).
+- `/developers/` → `developers/index.mdx`.
+- `/developers` and `/docs` also resolve to the index pages of their instances.
+
+## Next
+
+- **[Design system](/developers/design-system)** — tokens and type in detail.
+- **[Components](/developers/components)** — props and usage for every docs component.

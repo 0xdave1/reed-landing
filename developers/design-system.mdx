@@ -1,0 +1,86 @@
+---
+title: Design system
+description: The REED docs design system — tokens derived from the Figma reference, Plus Jakarta Sans, the palette, and the rules for using them.
+---
+
+import Swatches from '@site/src/components/Swatches';
+
+<p className="eyebrow">Developers · Design system</p>
+
+<p className="lead">The docs look like the product because they are built from the product’s own palette and typeface. The tokens in <code>src/css/tokens.css</code> are the single source of truth; every component reads the semantic layer, never raw hex.</p>
+
+## Where the design comes from
+
+The REED V1 Figma reference — the eleven frames documented in the guide — fixes everything:
+
+| Decision | Source in the reference |
+| --- | --- |
+| **Typeface** | Settings → Font family: **Plus Jakarta Sans** |
+| **Primary colour** | The bottle green of *Create new script*, *Start teleprompter*, *Save to Photos* |
+| **Canvas** | The warm off-white of every light screen |
+| **Accent** | The amber bar of the reading line |
+| **Dark surfaces** | Reading Studio, overlay and Camera Studio |
+| **Corner radii** | 10px buttons, 14px cards, pill chips |
+
+## Palette
+
+<Swatches
+  items={[
+    {name: 'Paper', value: '#F7F8F4', token: '--surface-page', use: 'Page canvas, light.', ring: true},
+    {name: 'Surface', value: '#FFFFFF', token: '--surface-1', use: 'Cards, panels, control rows.'},
+    {name: 'Ink', value: '#161A16', token: '--text-1', use: 'Headings and strong text.'},
+    {name: 'Bottle green', value: '#063322', token: '--brand', use: 'Links, primary buttons, active nav item (light).'},
+    {name: 'Studio mint', value: '#9FE3BE', token: '--brand (dark)', use: 'Links and primary buttons on dark surfaces.'},
+    {name: 'Reading amber', value: '#E0A23A', token: '--accent-bright', use: 'Eyebrows, markers, reading bar accents.'},
+  ]}
+/>
+
+In dark mode the studio surface (`#0E110E` page, `#151915` cards) becomes the page and the brand flips to mint. Because both themes are defined as semantic tokens, no component needs a theme-specific rule.
+
+## Token structure
+
+`tokens.css` is layered, and the layering is the rule:
+
+1. **Raw palette** — `--reed-paper-*`, `--reed-ink-*`, `--reed-green-*`, `--reed-amber-*`, `--reed-studio-*`.
+2. **Semantic roles** — `--surface-*`, `--text-*`, `--border-*`, `--brand-*`, `--accent-*`, shadows, glass.
+3. **Typography** — `--font-sans`, `--font-mono`, the type scale.
+4. **Space / shape / motion / layout** — `--space-*`, `--radius-*`, `--dur-*`, `--nav-height`, `--article-max`.
+5. **Code** — `--code-bg`, `--code-fg`, and the Prism colours used by the theme in `docusaurus.config.ts`.
+
+Components and MDX styles must use layer 2+ tokens. Raw `--reed-*` values belong only inside `tokens.css`.
+
+## Typography
+
+- **Plus Jakarta Sans Variable** — headings, body, UI. The app’s own font.
+- **JetBrains Mono Variable** — eyebrows, frame labels, annotation numbers, counts, timecodes, code.
+
+| Element | Size | Weight | Notes |
+| --- | --- | --- | --- |
+| Page title (`h1`) | `clamp(2.05rem, 3.6vw, 2.85rem)` | 800 | Tracking −0.035em, balanced wrapping |
+| Section (`h2`) | 1.52rem | 750 | 3.2rem top margin |
+| Subsection (`h3`) | 1.14rem | 700 | |
+| Eyebrow (`.eyebrow`) | 0.7rem mono | 600 | Uppercase, 0.12em tracking, amber |
+| Lead (`.lead`) | 1.14rem | 400 | Max 46rem |
+| Body | 1rem | 400–500 | Line-height 1.62–1.68 |
+| Labels / values | 0.64–0.73rem mono | 550–600 | Uppercase labels; values in brand pills |
+
+## Shape and elevation
+
+- Radii: `--radius-sm` 10px (buttons, chips, menu items), `--radius-md` 14px (cards, control rows, code blocks), `--radius-lg` 20px (annotated figures, search panel, stage cards), `--radius-phone` 26px (phone frames).
+- Shadows are green-tinted ink: `--shadow-xs` on resting cards, `--shadow-md` on hover, `--shadow-phone` on screenshot frames, `--shadow-lg` on overlays and the Figma board.
+
+## Motion
+
+Short and purposeful: `--dur-fast` 140ms for hover states, `--dur-base` 240ms with `--ease-out` for cards and screenshot lifts. Everything collapses to near-zero duration under `prefers-reduced-motion: reduce` (set globally in `custom.css`).
+
+## House rules
+
+- Use semantic classes and tokens; never inline hex in components.
+- One accent per view: amber marks where the eye should go (eyebrows, markers, reading-line accents) — it is never decoration.
+- Screenshots always sit in the dark phone bezel (`.shot__device`), because the Figma board’s dark canvas is part of how the frames read.
+- Every interactive element keeps a visible `:focus-visible` outline in `--brand-bright`.
+
+## Next
+
+- **[Components](/developers/components)** — the component library built on these tokens.
+- **[Design reference](/docs/reference/design-reference)** — the user-facing reference for the palette and states.

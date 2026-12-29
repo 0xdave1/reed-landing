@@ -1,0 +1,77 @@
+---
+title: The scripts library
+description: Search, filter and organise every REED script — filter chips, Recent and Saved library sections, script cards and their metadata.
+---
+
+import AnnotatedShot from '@site/src/components/AnnotatedShot';
+import ControlRows from '@site/src/components/ControlRows';
+import Screenshot from '@site/src/components/Screenshot';
+
+<p className="eyebrow">Scripts · Prepare</p>
+
+<p className="lead">The library is where every script you write lives. It is built to answer one question quickly: which script do I want to read next?</p>
+
+<AnnotatedShot id="04-scripts" />
+
+## Finding a script
+
+The top of the screen gives you two tools and a shortcut:
+
+- **New script** (top right) — opens the editor on a fresh script.
+- **Search** — one field across every title and keyword in your library.
+- **Filter chips** — three chips sit under the search field. The selected chip is filled mint: the reference frame shows **All 6** selected, with **No notes** and **Empty** beside it. **All** shows the whole library; the other two narrow it to scripts without notes and to scripts that are still empty placeholders.
+
+## Recent and Saved library
+
+Below the filters, the list is split into two sections:
+
+- **Recent** — the scripts you have touched lately. In the frame these are *Q4 Product Keynote* (Today) and *Weekly Camera Rig Breakdown* (Dec 21).
+- **Saved library** — everything else, newest first: *Course Module 03: Pacing*, *Investor Update — December*, *Podcast Intro — Episode 42*, and *Design Systems Workshop Welcome*.
+
+A script simply moves from one section to the other as weeks pass — nothing is lost, only re-sorted.
+
+## What each card tells you
+
+Every card in the list shares the same shape.
+
+<ControlRows
+  eyebrow="Script card"
+  title="What sits on a card"
+  rows={[
+    {
+      label: 'Title',
+      text: 'The script name as you set it in the editor — for example “Q4 Product Keynote”.',
+    },
+    {
+      label: 'Word count',
+      value: '430 words',
+      text: 'The same live count the editor shows, so you can compare lengths at a glance.',
+    },
+    {
+      label: 'Read time',
+      value: '2m 05s',
+      text: 'The estimated reading time for the script.',
+    },
+    {
+      label: 'Date',
+      value: 'Today',
+      text: 'When the script was last touched — “Today” for recent ones, a date for the saved library.',
+    },
+    {
+      label: 'Overflow menu',
+      value: '⋯',
+      text: 'Per-script actions such as rename and delete live behind the three-dot menu on the right of the card.',
+    },
+  ]}
+/>
+
+## Home keeps your recents close
+
+The home dashboard shows the same scripts in a shorter **Recent scripts** list, so the script you last worked on is one tap from launch.
+
+<Screenshot id="03-home" size="md" />
+
+## Continue
+
+- **[The sample script](/docs/scripts/sample-script)** — read the full script that appears on these cards.
+- **[Teleprompter setup](/docs/studio/setup)** — open any script and press **Prepare Studio →**.
