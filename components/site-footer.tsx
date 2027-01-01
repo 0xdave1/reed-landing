@@ -1,6 +1,6 @@
 import { Logo } from '@/components/logo';
 import { SupportEmail } from '@/components/support-email';
-import { DOCS_URL, GOOGLE_PLAY_URL } from '@/lib/site';
+import { DOCS_URL, GOOGLE_PLAY_URL, SUPPORT_EMAIL } from '@/lib/site';
 
 const PRODUCT_LINKS = [
   { href: '/#how-it-works', label: 'How it works' },
@@ -83,8 +83,21 @@ export function SiteFooter() {
             </a>
           ))}
           <p className="pt-2 text-xs leading-relaxed text-paper/60">
-            Support:{' '}
-            <SupportEmail tone="dark" className="text-xs" />
+            {SUPPORT_EMAIL ? (
+              <>
+                Support: <SupportEmail tone="dark" className="text-xs" />
+              </>
+            ) : (
+              <>
+                Questions?{' '}
+                <a
+                  href="/support#contact"
+                  className="font-bold text-mint underline decoration-amber decoration-2 underline-offset-4 hover:text-paper"
+                >
+                  Visit the Support page
+                </a>
+              </>
+            )}
           </p>
         </nav>
       </div>

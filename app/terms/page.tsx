@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { LegalPage } from '@/components/legal-page';
-import { SupportEmail } from '@/components/support-email';
 import { pageMetadata } from '@/lib/seo';
 import {
   EFFECTIVE_DATE,
@@ -8,6 +7,7 @@ import {
   LAST_UPDATED,
   LEGAL_ADDRESS,
   LEGAL_ENTITY,
+  LIABILITY_CAP,
 } from '@/lib/site';
 
 const SECTIONS = [
@@ -37,15 +37,6 @@ const SECTIONS = [
   { id: 'contact', title: 'Contact' },
 ];
 
-const PLACEHOLDER_ITEMS = [
-  'Legal entity name',
-  'Registered business address',
-  'Governing jurisdiction',
-  'Effective date',
-  'Liability cap',
-  'Support email',
-];
-
 export const metadata: Metadata = pageMetadata({
   title: 'Terms of Service',
   description:
@@ -68,7 +59,6 @@ export default function TermsPage() {
       lastUpdated={LAST_UPDATED}
       effectiveDate={EFFECTIVE_DATE}
       sections={SECTIONS}
-      placeholderItems={PLACEHOLDER_ITEMS}
       relatedLinks={[
         { href: '/privacy-policy', label: 'Privacy Policy' },
         { href: '/delete-account', label: 'Account Deletion' },
@@ -78,9 +68,9 @@ export default function TermsPage() {
       <section id="acceptance">
         <h2>1. Acceptance of these Terms</h2>
         <p>
-          These Terms of Service (“Terms”) are a legal agreement between you and{' '}
-          <span className="placeholder">{LEGAL_ENTITY}</span> (“REED”, “we”, “us” or “our”). They
-          govern your access to and use of the REED Android application (the “App”) and the website
+          These Terms of Service (“Terms”) are a legal agreement between you and {LEGAL_ENTITY}{' '}
+          (“we”, “us” or “our”). They govern your access to and use of the REED Android
+          application (the “App”) and the website
           at <a href="https://joinreed.vercel.app">joinreed.vercel.app</a> (together with the App,
           the “Service”).
         </p>
@@ -423,8 +413,7 @@ export default function TermsPage() {
           Subject to the rest of this section, REED’s total aggregate liability for all claims
           arising out of or relating to the Service or these Terms will not exceed the greater of
           (a) the total amount you paid to REED for the Service in the 12 months immediately
-          before the event giving rise to the claim, or (b) ₦
-          <span className="placeholder">[LIABILITY CAP]</span>.
+          before the event giving rise to the claim, or (b) {LIABILITY_CAP}.
         </p>
         <p>
           Nothing in these Terms limits or excludes liability for death or personal injury caused
@@ -466,12 +455,10 @@ export default function TermsPage() {
         <h2>23. Governing law and disputes</h2>
         <p>
           These Terms and any dispute arising out of or relating to them, the Service or your use
-          of REED are governed by the laws of{' '}
-          <span className="placeholder">{GOVERNING_JURISDICTION}</span>, without regard to
+          of REED are governed by the laws of {GOVERNING_JURISDICTION}, without regard to
           conflict-of-law rules. Subject to mandatory consumer protections and any right you have
           to bring a claim in your local courts, you and REED agree to submit disputes to the
-          non-exclusive jurisdiction of the courts located in{' '}
-          <span className="placeholder">{GOVERNING_JURISDICTION}</span>.
+          non-exclusive jurisdiction of the courts located in {GOVERNING_JURISDICTION}.
         </p>
         <p>
           Before filing a claim, please contact us using the details in section 24 so we can try
@@ -484,19 +471,17 @@ export default function TermsPage() {
       <section id="contact">
         <h2>24. Contact</h2>
         <p>
-          These Terms are issued by <span className="placeholder">{LEGAL_ENTITY}</span>, located at{' '}
-          <span className="placeholder">{LEGAL_ADDRESS}</span>. Questions about these Terms, the
-          Service or a subscription should be sent to <SupportEmail />.
+          These Terms are issued by {LEGAL_ENTITY}, located at {LEGAL_ADDRESS}. Questions about
+          these Terms, the Service or a subscription can be sent through the contact options on
+          our <a href="/support">Support page</a>.
         </p>
         <p>
-          Our support email address is still being finalised and must be configured before
-          release; until then, no email address listed on this site is active. You can also visit
-          the <a href="/support">Support page</a> or read our{' '}
+          We do not publish a support email address yet; when one becomes available it will be
+          listed on the Support page. You can also read our{' '}
           <a href="/privacy-policy">Privacy Policy</a>.
         </p>
         <p>
-          Effective date: <span className="placeholder">{EFFECTIVE_DATE}</span>. Last updated:{' '}
-          {LAST_UPDATED}.
+          Effective date: {EFFECTIVE_DATE}. Last updated: {LAST_UPDATED}.
         </p>
       </section>
     </LegalPage>

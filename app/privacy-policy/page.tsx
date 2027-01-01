@@ -1,8 +1,14 @@
 import type { Metadata } from 'next';
 import { LegalPage } from '@/components/legal-page';
-import { SupportEmail } from '@/components/support-email';
 import { pageMetadata } from '@/lib/seo';
-import { EFFECTIVE_DATE, LAST_UPDATED, LEGAL_ADDRESS, LEGAL_ENTITY } from '@/lib/site';
+import {
+  DELETION_REQUEST_RETENTION_PERIOD,
+  EFFECTIVE_DATE,
+  LAST_UPDATED,
+  LEGAL_ADDRESS,
+  LEGAL_ENTITY,
+  SUPPORT_RETENTION_PERIOD,
+} from '@/lib/site';
 
 const SECTIONS = [
   { id: 'scope', title: 'Overview and scope' },
@@ -28,15 +34,6 @@ const SECTIONS = [
   { id: 'contact', title: 'Contact and legal details' },
 ];
 
-const PLACEHOLDER_ITEMS = [
-  'Legal entity name',
-  'Registered business address',
-  'Effective date',
-  'Support email',
-  'Support email retention period',
-  'Deletion request retention period',
-];
-
 export const metadata: Metadata = pageMetadata({
   title: 'Privacy Policy',
   description:
@@ -59,7 +56,6 @@ export default function PrivacyPolicyPage() {
       lastUpdated={LAST_UPDATED}
       effectiveDate={EFFECTIVE_DATE}
       sections={SECTIONS}
-      placeholderItems={PLACEHOLDER_ITEMS}
       relatedLinks={[
         { href: '/terms', label: 'Terms of Service' },
         { href: '/delete-account', label: 'Account Deletion' },
@@ -69,8 +65,8 @@ export default function PrivacyPolicyPage() {
       <section id="scope">
         <h2>1. Overview and scope</h2>
         <p>
-          This Privacy Policy explains how <span className="placeholder">{LEGAL_ENTITY}</span>{' '}
-          (“REED”, “we”, “us” or “our”) handles information in connection with the REED Android
+          This Privacy Policy explains how {LEGAL_ENTITY} (“we”, “us” or “our”) handles
+          information in connection with the REED Android
           application (the “App”) and the website at{' '}
           <a href="https://joinreed.vercel.app">joinreed.vercel.app</a> (the “Website”).
         </p>
@@ -134,7 +130,7 @@ export default function PrivacyPolicyPage() {
               <tr className="border-b border-line">
                 <td className="px-4 py-3 font-bold text-ink">Support messages</td>
                 <td className="px-4 py-3">You, if you email us</td>
-                <td className="px-4 py-3">Yes, once a support email is configured</td>
+                <td className="px-4 py-3">Not yet — no support email is published</td>
               </tr>
               <tr className="border-b border-line">
                 <td className="px-4 py-3 font-bold text-ink">Deletion request details</td>
@@ -176,11 +172,12 @@ export default function PrivacyPolicyPage() {
           contacts or precise location. The Website does not ask you to create a profile.
         </p>
         <p>
-          <strong>Support requests.</strong> If you email us, we receive your email address, the
-          contents of your message and any attachments or details you choose to include, such as
-          your device model, Android version or a screenshot. Support contact details are still
-          being finalised: <SupportEmail />. Until a support email is configured, the Support page
-          cannot provide a working email address.
+          <strong>Support requests.</strong> We do not publish a support email address yet. When
+          we do, the Support page will show it, and if you email that address we will receive your
+          email address, the contents of your message and any attachments or details you choose
+          to include, such as your device model, Android version or a screenshot. We use that
+          information only to answer your request and keep related records as described in
+          section 14.
         </p>
         <p>
           <strong>Account deletion requests.</strong> The Account Deletion form asks for your email
@@ -373,8 +370,8 @@ export default function PrivacyPolicyPage() {
         </p>
         <p>
           If you click a link to Google Play or another site, that site’s own privacy policy
-          applies. If you choose to email us, your email is sent through your email provider and
-          arrives at the mailbox we configure for support.
+          applies. If you email the support address published on the Support page, your email is
+          sent through your email provider and arrives at our support mailbox.
         </p>
       </section>
 
@@ -389,8 +386,9 @@ export default function PrivacyPolicyPage() {
         <ul>
           <li>
             <strong>Service providers.</strong> Vercel hosts the Website and processes request
-            logs on our behalf. When configured, an email provider will process support
-            correspondence, and Google Play will process subscription transactions. If a Supabase
+            logs on our behalf. When a support mailbox is published, an email provider will
+            process support correspondence, and Google Play will process subscription
+            transactions. If a Supabase
             backend is enabled, Supabase will process account and request data as described in an
             updated policy.
           </li>
@@ -428,14 +426,15 @@ export default function PrivacyPolicyPage() {
           <li>
             <strong>Support messages</strong> are kept only as long as needed to deal with your
             question and for related recordkeeping, then for no longer than{' '}
-            <span className="placeholder">[SUPPORT RETENTION PERIOD]</span> after the matter is
-            closed, unless a longer period is required by law.
+            {SUPPORT_RETENTION_PERIOD} after the matter is closed, unless a longer period is
+            required by law.
           </li>
           <li>
             <strong>Deletion request records</strong> will be kept to process and document your
             request and to demonstrate compliance with applicable law, for no longer than{' '}
-            <span className="placeholder">[DELETION REQUEST RETENTION PERIOD]</span> after the
-            request is completed, unless a longer period is required by law.
+            {DELETION_REQUEST_RETENTION_PERIOD} after the request is completed, unless a longer
+            period is required by law. The current request form is not connected to a backend and
+            does not store any request.
           </li>
           <li>
             <strong>Website logs</strong> processed by our hosting provider are retained for the
@@ -563,17 +562,15 @@ export default function PrivacyPolicyPage() {
       <section id="contact">
         <h2>21. Contact and legal details</h2>
         <p>
-          This policy is issued by <span className="placeholder">{LEGAL_ENTITY}</span>, located at{' '}
-          <span className="placeholder">{LEGAL_ADDRESS}</span>.
+          This policy is issued by {LEGAL_ENTITY}, located at {LEGAL_ADDRESS}.
         </p>
         <p>
-          For privacy questions, rights requests or support enquiries, contact us at{' '}
-          <SupportEmail />. The support email address is still being finalised and must be
-          configured before release; until then, no email address listed on this site is active.
+          For privacy questions, rights requests or support enquiries, use the contact options on
+          our <a href="/support">Support page</a>. We do not publish a support email address yet;
+          it will appear on the Support page once the support mailbox is active.
         </p>
         <p>
-          Effective date: <span className="placeholder">{EFFECTIVE_DATE}</span>. Last updated:{' '}
-          {LAST_UPDATED}.
+          Effective date: {EFFECTIVE_DATE}. Last updated: {LAST_UPDATED}.
         </p>
       </section>
     </LegalPage>

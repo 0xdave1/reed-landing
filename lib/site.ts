@@ -8,10 +8,13 @@ export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() || nu
 export const GOOGLE_PLAY_URL = process.env.NEXT_PUBLIC_GOOGLE_PLAY_URL?.trim() || null;
 
 export const LAST_UPDATED = 'January 1, 2027';
-export const EFFECTIVE_DATE = '[EFFECTIVE DATE]';
-export const LEGAL_ENTITY = '[LEGAL ENTITY NAME]';
-export const LEGAL_ADDRESS = '[REGISTERED BUSINESS ADDRESS]';
-export const GOVERNING_JURISDICTION = '[GOVERNING JURISDICTION]';
+export const EFFECTIVE_DATE = 'January 1, 2027';
+export const LEGAL_ENTITY = 'REED';
+export const LEGAL_ADDRESS = 'Abuja, Nigeria';
+export const GOVERNING_JURISDICTION = 'the Federal Republic of Nigeria';
+export const LIABILITY_CAP = '₦50,000';
+export const SUPPORT_RETENTION_PERIOD = '24 months';
+export const DELETION_REQUEST_RETENTION_PERIOD = '12 months';
 
 export const PRICING_STATUS =
   'Proposed launch pricing. REED Pro is not yet available for purchase and Google Play Billing is not configured.';

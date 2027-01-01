@@ -302,7 +302,7 @@ export function DeletionRequestForm({ supportEmail }: { supportEmail: string | n
                       . Use the same email address you entered above.
                     </>
                   ) : (
-                    'No support email is active yet, so there is no email fallback right now. Use the on-device steps on this page to remove local data now.'
+                    'No support email is published yet, so there is no email fallback right now. Use the on-device steps on this page to remove local data now.'
                   )}
                 </p>
               ) : null}

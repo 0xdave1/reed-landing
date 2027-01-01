@@ -5,6 +5,7 @@ import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { SupportEmail } from '@/components/support-email';
 import { pageMetadata } from '@/lib/seo';
+import { SUPPORT_EMAIL } from '@/lib/site';
 
 type SupportTopic = {
   id: string;
@@ -325,8 +326,9 @@ export default function SupportPage() {
                     <span className="serif-accent mt-1 block text-mint">Tell us what happened.</span>
                   </h2>
                   <p className="mt-4 max-w-md text-pretty text-[15px] leading-relaxed text-paper/75">
-                    Send us the short version: what you expected, what happened instead, and any
-                    error message you saw. We will reply as soon as we can.
+                    {SUPPORT_EMAIL
+                      ? 'Send us the short version: what you expected, what happened instead, and any error message you saw. We will reply as soon as we can.'
+                      : 'Email support is opening soon. Until it does, the guides above cover the most common fixes — start there if your take is waiting.'}
                   </p>
                 </div>
 
@@ -334,11 +336,18 @@ export default function SupportPage() {
                   <div>
                     <p className="flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-mint">
                       <Mail size={15} aria-hidden="true" />
-                      Support email
+                      Email support
                     </p>
-                    <p className="mt-3 text-base leading-relaxed text-paper/80">
-                      <SupportEmail tone="dark" />
-                    </p>
+                    {SUPPORT_EMAIL ? (
+                      <p className="mt-3 text-base leading-relaxed text-paper/80">
+                        <SupportEmail tone="dark" />
+                      </p>
+                    ) : (
+                      <p className="mt-3 text-base leading-relaxed text-paper/80">
+                        We do not publish a support email address yet. It will appear here as soon
+                        as the support mailbox is ready.
+                      </p>
+                    )}
                     <p className="mt-4 text-xs leading-relaxed text-paper/65">
                       Include your phone model, Android version, REED version and steps to
                       reproduce the issue. A screenshot or short screen recording helps if the

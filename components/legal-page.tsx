@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ChevronDown, Info } from 'lucide-react';
+import { ChevronDown } from 'lucide-react';
 import { PageHero } from '@/components/page-hero';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
@@ -32,7 +32,6 @@ export function LegalPage({
   lastUpdated,
   effectiveDate,
   sections,
-  placeholderItems,
   relatedLinks = [],
   children,
 }: {
@@ -42,7 +41,6 @@ export function LegalPage({
   lastUpdated: string;
   effectiveDate: string;
   sections: SectionLink[];
-  placeholderItems: string[];
   relatedLinks?: RelatedLink[];
   children: ReactNode;
 }) {
@@ -90,37 +88,6 @@ export function LegalPage({
           </aside>
 
           <div className="min-w-0 max-w-3xl">
-            {placeholderItems.length > 0 ? (
-              <div
-                role="note"
-                aria-label="Information required before publication"
-                className="mb-10 rounded-2xl border border-amber/45 bg-amber/10 p-5 sm:p-6"
-              >
-                <div className="flex items-start gap-3">
-                  <Info size={19} className="mt-0.5 shrink-0 text-forest" aria-hidden="true" />
-                  <div>
-                    <p className="text-sm font-extrabold tracking-[-0.015em] text-ink">
-                      Draft for Google Play review
-                    </p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">
-                      Items in [brackets] are placeholders that must be confirmed by REED before
-                      public release. They are highlighted in the document below.
-                    </p>
-                    <ul className="mt-3 flex flex-wrap gap-2">
-                      {placeholderItems.map((item) => (
-                        <li
-                          key={item}
-                          className="rounded-full border border-ink/10 bg-paper-bright px-2.5 py-1 text-xs font-bold text-ink-soft"
-                        >
-                          {item}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            ) : null}
-
             <article className="legal-prose">{children}</article>
 
             {relatedLinks.length > 0 ? (

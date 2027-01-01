@@ -285,16 +285,6 @@
     text-decoration-color: var(--color-amber);
   }
 
-  .legal-prose .placeholder {
-    display: inline;
-    border-radius: 0.3rem;
-    background: color-mix(in srgb, var(--color-amber) 18%, transparent);
-    padding: 0.08em 0.32em;
-    color: var(--color-ink);
-    font-weight: 700;
-    overflow-wrap: anywhere;
-  }
-
   .field {
     display: flex;
     flex-direction: column;
