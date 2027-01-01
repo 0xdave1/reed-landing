@@ -1,38 +1,91 @@
 import { Logo } from '@/components/logo';
+import { SupportEmail } from '@/components/support-email';
+import { DOCS_URL, GOOGLE_PLAY_URL } from '@/lib/site';
 
-const DOCS_URL = 'https://reed-docs.vercel.app';
+const PRODUCT_LINKS = [
+  { href: '/#how-it-works', label: 'How it works' },
+  { href: '/#studio', label: 'Try the reading line' },
+  { href: '/pricing', label: 'Pricing' },
+  { href: '/faq', label: 'FAQ' },
+  { href: '/support', label: 'Support' },
+];
 
-const FOOTER_LINKS: {href: string; label: string; external?: boolean}[] = [
-  {href: '#how-it-works', label: 'How it works'},
-  {href: '#studio', label: 'Try the studio'},
-  {href: '#overlay', label: 'Android overlay'},
-  {href: DOCS_URL, label: 'Docs', external: true},
-  {href: '#get-reed', label: 'Launch status'},
+const LEGAL_LINKS = [
+  { href: '/privacy-policy', label: 'Privacy Policy' },
+  { href: '/terms', label: 'Terms of Service' },
+  { href: '/delete-account', label: 'Account Deletion' },
 ];
 
 export function SiteFooter() {
   return (
     <footer className="bg-forest-deep text-paper">
-      <div className="shell flex flex-col gap-8 py-10 sm:flex-row sm:items-start sm:justify-between">
+      <div className="shell grid gap-10 py-12 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)_minmax(0,0.8fr)] md:gap-12">
         <div>
           <Logo tone="dark" />
-          <p className="mt-4 max-w-xs text-sm font-medium leading-relaxed text-paper/60">
-            The Android teleprompter that keeps your script beside the camera lens.
+          <p className="mt-4 max-w-sm text-sm font-medium leading-relaxed text-paper/65">
+            The Android teleprompter built around three moves — prepare, position, perform. Your
+            words. Your camera. Your flow.
           </p>
+          {GOOGLE_PLAY_URL ? (
+            <a
+              href={GOOGLE_PLAY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-2 rounded-full border border-paper/15 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-mint transition-colors hover:border-paper/35 focus-visible:outline-mint"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-amber" aria-hidden="true" />
+              Get it on Google Play
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ) : (
+            <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-paper/15 px-3 py-1.5 text-[11px] font-extrabold uppercase tracking-[0.14em] text-mint">
+              <span className="h-1.5 w-1.5 rounded-full bg-amber" aria-hidden="true" />
+              Google Play · Coming soon
+            </p>
+          )}
         </div>
 
-        <nav aria-label="Footer" className="flex max-w-xs flex-wrap gap-x-6 gap-y-3 sm:justify-end">
-          {FOOTER_LINKS.map((link) => (
+        <nav aria-label="Product" className="flex flex-col items-start gap-3">
+          <h2 className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-paper/50">
+            Product
+          </h2>
+          {PRODUCT_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              {...(link.external ? {target: '_blank', rel: 'noopener noreferrer'} : {})}
-              className="rounded-md text-sm font-bold text-paper/70 transition-colors hover:text-mint focus-visible:outline-mint"
+              className="rounded-md text-sm font-bold text-paper/75 transition-colors hover:text-mint focus-visible:outline-mint"
             >
               {link.label}
-              {link.external ? <span className="sr-only"> (opens in a new tab)</span> : null}
             </a>
           ))}
+          <a
+            href={DOCS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-md text-sm font-bold text-paper/75 transition-colors hover:text-mint focus-visible:outline-mint"
+          >
+            Docs
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </nav>
+
+        <nav aria-label="Legal and account" className="flex flex-col items-start gap-3">
+          <h2 className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-paper/50">
+            Legal &amp; account
+          </h2>
+          {LEGAL_LINKS.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              className="rounded-md text-sm font-bold text-paper/75 transition-colors hover:text-mint focus-visible:outline-mint"
+            >
+              {link.label}
+            </a>
+          ))}
+          <p className="pt-2 text-xs leading-relaxed text-paper/60">
+            Support:{' '}
+            <SupportEmail tone="dark" className="text-xs" />
+          </p>
         </nav>
       </div>
 

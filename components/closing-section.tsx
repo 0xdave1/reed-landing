@@ -1,5 +1,6 @@
 import { ArrowUp } from 'lucide-react';
 import { AppleIcon, GooglePlayIcon } from '@/components/store-icons';
+import { GOOGLE_PLAY_URL } from '@/lib/site';
 
 export function ClosingSection() {
   return (
@@ -16,23 +17,31 @@ export function ClosingSection() {
               <span className="serif-accent mt-1 block text-mint">you are.</span>
             </h2>
             <p className="mt-6 max-w-lg text-pretty text-base leading-relaxed text-paper/75 sm:text-[1.05rem]">
-              REED launches first on Android through Google Play. The install button goes live soon.
-              The App Store version is not out yet — we would rather ship it right than ship it
-              early.
+              {GOOGLE_PLAY_URL
+                ? 'REED is available now on Android through Google Play. The App Store version is not out yet — we would rather ship it right than ship it early.'
+                : 'REED launches first on Android through Google Play. The install button goes live soon. The App Store version is not out yet — we would rather ship it right than ship it early.'}
             </p>
-            <a
-              href="#studio"
-              className="group mt-5 inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-extrabold text-mint focus-visible:outline-mint"
-            >
-              <span className="border-b border-mint/30 pb-0.5 transition-colors group-hover:border-mint">
-                Try the reading line while you wait
-              </span>
-              <ArrowUp
-                size={15}
-                className="transition-transform group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </a>
+            <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-2">
+              <a
+                href="#studio"
+                className="group inline-flex min-h-11 items-center gap-2 rounded-md text-sm font-extrabold text-mint focus-visible:outline-mint"
+              >
+                <span className="border-b border-mint/30 pb-0.5 transition-colors group-hover:border-mint">
+                  Try the reading line while you wait
+                </span>
+                <ArrowUp
+                  size={15}
+                  className="transition-transform group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+              <a
+                href="/pricing"
+                className="inline-flex min-h-11 items-center rounded-md text-sm font-extrabold text-paper/80 underline decoration-paper/25 decoration-2 underline-offset-4 transition-colors hover:text-mint hover:decoration-amber focus-visible:outline-mint"
+              >
+                See launch pricing
+              </a>
+            </div>
           </div>
 
           <ul role="list" className="flex flex-col gap-3.5">
@@ -49,12 +58,24 @@ export function ClosingSection() {
                     Google Play
                   </p>
                   <p className="mt-0.5 text-sm font-semibold leading-tight text-forest">
-                    Install coming soon
+                    {GOOGLE_PLAY_URL ? 'Available now' : 'Install coming soon'}
                   </p>
                 </div>
-                <span className="hidden shrink-0 rounded-full border border-amber/60 bg-amber/15 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink sm:inline-block">
-                  Soon
-                </span>
+                {GOOGLE_PLAY_URL ? (
+                  <a
+                    href={GOOGLE_PLAY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="shrink-0 rounded-full border border-forest/25 px-3.5 py-2 text-[11px] font-extrabold uppercase tracking-[0.1em] text-forest transition-colors hover:border-forest hover:bg-forest hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest"
+                  >
+                    Get app
+                    <span className="sr-only"> on Google Play (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  <span className="hidden shrink-0 rounded-full border border-amber/60 bg-amber/15 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-[0.12em] text-ink sm:inline-block">
+                    Soon
+                  </span>
+                )}
               </div>
             </li>
 
