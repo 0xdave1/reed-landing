@@ -1,7 +1,11 @@
 import { ArrowDown, ArrowRight } from 'lucide-react';
 import { Phone } from '@/components/phone';
+import { GOOGLE_PLAY_URL } from '@/lib/site';
 
 export function Hero() {
+  const badgeClass =
+    'hero-enter hero-enter-1 inline-flex max-w-full items-center gap-2 rounded-full border border-ink/12 bg-paper-bright/70 px-3 py-2 text-[11px] font-extrabold leading-none text-forest sm:text-xs';
+
   return (
     <section
       aria-labelledby="hero-title"
@@ -9,36 +13,48 @@ export function Hero() {
     >
       <div className="shell grid items-center gap-10 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,0.96fr)] lg:gap-8">
         <div className="min-w-0">
-          <p className="hero-enter hero-enter-1 inline-flex max-w-full items-center gap-2 rounded-full border border-ink/12 bg-paper-bright/70 px-3 py-2 text-[11px] font-extrabold leading-none text-forest sm:text-xs">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber" aria-hidden="true" />
-            <span>Coming soon to Google Play</span>
-          </p>
+          {GOOGLE_PLAY_URL ? (
+            <a
+              href={GOOGLE_PLAY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={badgeClass}
+            >
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber" aria-hidden="true" />
+              <span>Get it on Google Play</span>
+            </a>
+          ) : (
+            <p className={badgeClass}>
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber" aria-hidden="true" />
+              <span>Coming soon to Google Play</span>
+            </p>
+          )}
 
           <h1
             id="hero-title"
-            className="display hero-enter hero-enter-2 mt-5 text-[clamp(3rem,15.5vw,4.15rem)] sm:mt-6 sm:text-[clamp(4rem,9vw,5rem)] lg:text-[5.1rem]"
+            className="display hero-enter hero-enter-2 mt-5 text-[clamp(2.85rem,13.5vw,4rem)] sm:mt-6 sm:text-[clamp(3.9rem,8.2vw,4.8rem)] lg:text-[4.85rem]"
           >
-            <span className="block">Never</span>
-            <span className="block">memorise</span>
-            <span className="serif-accent mt-[-0.03em] block pr-2 text-forest">another line.</span>
+            <span className="block">Your words.</span>
+            <span className="block">Your camera.</span>
+            <span className="serif-accent mt-[-0.03em] block pr-2 text-forest">Your flow.</span>
           </h1>
 
           <p className="hero-enter hero-enter-3 mt-5 max-w-[33rem] text-pretty text-[0.98rem] leading-relaxed text-ink-soft sm:mt-6 sm:text-lg">
-            REED is the Android teleprompter that glides your script beside the camera lens — so
-            you can look up, stay in flow, and get the take in one.
+            REED is the Android teleprompter that keeps your script beside the camera lens. Prepare
+            your script, follow your words and record with confidence.
           </p>
 
           <div className="hero-enter hero-enter-4 mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 sm:mt-8">
-            <a href="#studio" className="btn btn--primary w-full sm:w-auto">
-              Try the reading line
+            <a href="#how-it-works" className="btn btn--primary w-full sm:w-auto">
+              See how REED works
               <ArrowDown size={17} aria-hidden="true" />
             </a>
             <a
-              href="#how-it-works"
+              href="#studio"
               className="group inline-flex min-h-11 items-center gap-2 text-sm font-extrabold text-ink"
             >
               <span className="border-b border-ink/25 pb-0.5 transition-colors group-hover:border-amber">
-                See how it works
+                Try the reading line
               </span>
               <ArrowRight
                 size={15}
@@ -50,7 +66,7 @@ export function Hero() {
 
           <p className="hero-enter hero-enter-5 mt-7 flex items-center gap-3 text-[11px] font-extrabold uppercase tracking-[0.17em] text-ink-muted sm:mt-9">
             <span className="h-4 w-1 rounded-full bg-amber" aria-hidden="true" />
-            Your words. Your camera. Your flow.
+            Prepare. Position. Perform.
           </p>
         </div>
 

@@ -11,13 +11,13 @@ export function ReedMark({
 }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <rect width="32" height="32" rx="9" fill={tone === 'dark' ? '#022416' : '#063322'} />
+      <rect width="32" height="32" rx="9" fill={tone === 'dark' ? '#04251B' : '#073B2C'} />
       {tone === 'dark' ? (
-        <rect x="0.5" y="0.5" width="31" height="31" rx="8.5" fill="none" stroke="#9FE3BE" strokeOpacity="0.28" />
+        <rect x="0.5" y="0.5" width="31" height="31" rx="8.5" fill="none" stroke="#DCE7DC" strokeOpacity="0.28" />
       ) : null}
-      <rect x="7" y="9.4" width="11" height="2.3" rx="1.15" fill="#9FE3BE" />
-      <rect x="7" y="14.85" width="18" height="2.3" rx="1.15" fill={tone === 'dark' ? '#F7F8F4' : '#FFFFFF'} />
-      <rect x="7" y="20.3" width="14" height="2.3" rx="1.15" fill="#F0BE6E" />
+      <rect x="7" y="9.4" width="11" height="2.3" rx="1.15" fill="#DCE7DC" />
+      <rect x="7" y="14.85" width="18" height="2.3" rx="1.15" fill={tone === 'dark' ? '#F7F6F0' : '#FFFFFF'} />
+      <rect x="7" y="20.3" width="14" height="2.3" rx="1.15" fill="#C49A45" />
     </svg>
   );
 }
